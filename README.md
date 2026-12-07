@@ -133,6 +133,22 @@ voice/ref.txt   ← نفس الكلام المكتوب بالحرف
 - الموديل مفتوح بترخيص Apache 2.0. استخدمه في المحتوى بتاعك، وبموافقة أي حد بتقلد صوته، والأفضل توضّح إن الصوت متولّد.
 - المشروع ده واجهة محلية بسيطة حول الموديل؛ الموديل نفسه من [MohammedAly22/VoiceTuT-TTS](https://github.com/MohammedAly22/VoiceTuT-TTS).
 
+## 8) اللي اتجرّب واللي لأ (Tested / not tested)
+
+**اتجرّب فعليًا:**
+- الواجهة في وضع التجربة `python app.py --mock`: الصفحة بتفتح، و`/api/state` بيرجّع الحالة صح، و`POST /api/tts` بيرجّع ملف WAV سليم (24kHz، مونو).
+- رفع المقطع المرجعي من الواجهة بيحفظ `voice/ref.wav` و `voice/ref.txt`.
+- تنصيب الحزم: `voicetut-tts` 0.1.1 + OmniVoice على Python 3.10 من غير أخطاء.
+- تحميل الموديل على CPU: `VoiceTutTTS.from_pretrained` اشتغل في حوالي 12 ثانية.
+
+**ماتجرّبش:**
+- توليد صوت حقيقي من الموديل. البيئة اللي اتبنى فيها المشروع فيها حوالي 2 جيجا رام ومن غير كارت شاشة، والعملية اتقفلت (exit 137) عند التوليد. يعني جودة الصوت وسرعته عندك لسه محتاجين أول تشغيل منك.
+- `setup.sh` و `setup.ps1` ماتنفذوش من الأول للآخر.
+- نوتبوك Colab ماتنفذش.
+- مفيش عينة صوت متولّدة في الريبو لحد دلوقتي.
+
+الخلاصة: التنصيب والواجهة وربط الملفات متأكدين، والصوت نفسه أول تجربة حقيقية ليه هتكون عندك أو على Colab.
+
 ---
 
 ## English (short)
@@ -144,3 +160,4 @@ Local text-to-speech in your own cloned voice, Egyptian Arabic + English code-sw
 - Voice reference: `voice/ref.wav` (10–30 s clean speech) plus its exact transcript in `voice/ref.txt`.
 - Cost: zero. CPU works but is slow; a 6 GB+ NVIDIA GPU is the comfortable path.
 - Model: [VoiceTut-TTS](https://huggingface.co/mohammedaly22/VoiceTut-TTS) (Apache 2.0).
+- Tested: UI in mock mode (page, /api/state, /api/tts returning a valid WAV), reference upload, package install, CPU model load. Not tested: real synthesis (the build environment had ~2 GB RAM and no GPU and was killed during generation), setup scripts end to end, and the Colab notebook. No generated audio sample exists in the repo yet.
